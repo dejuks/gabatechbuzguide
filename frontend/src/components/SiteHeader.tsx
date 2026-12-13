@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SITE_NAME } from "@/lib/config";
 import { getDictionary } from "@/lib/dictionaries";
 import type { Locale } from "@/lib/i18n";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -6,8 +7,10 @@ import LanguageSwitcher from "./LanguageSwitcher";
 export function Brand({ lang, className = "" }: { lang: Locale; className?: string }) {
   return (
     <Link href={`/${lang}`} className={`brand ${className}`} dir="ltr">
-      <span className="brand-mark">T</span>
-      <span>TechBiz<span className="brand-accent">Guide</span></span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="brand-mark" src="/brand/mark.png" alt="" width={76} height={40} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="brand-word" src="/brand/wordmark.png" alt={SITE_NAME} width={146} height={26} />
     </Link>
   );
 }

@@ -63,5 +63,11 @@
   "latestArticles": "የቅርብ ጽሑፎች",
   "searchArticles": "ጽሑፎችን ፈልግ",
   "noArticles": "ገና ምንም ጽሑፍ የለም።",
-  "by": "በ"
+  "by": "በ",
+  "mostViewed": "በብዛት የታዩ",
+  "aiSummary": "የ AI ማጠቃለያ",
+  "summarize": "ይህን ጽሑፍ አጠቃልል",
+  "summarizing": "በማጠቃለል ላይ…",
+  "aiNote": "በ Gemini AI የተጻፈ። ስህተት ሊኖረው ይችላል።",
+  "aiError": "ማጠቃለያው አሁን አይገኝም። እንደገና ይሞክሩ።"
 }

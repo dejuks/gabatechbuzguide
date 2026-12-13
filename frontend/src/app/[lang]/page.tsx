@@ -101,7 +101,7 @@ export default async function Home({ params }: Props) {
       <div lang="en" dir="ltr">
       <div className="announcement">
         Practical knowledge for technology, business and finance.
-        <span> Explore TechBizGuide →</span>
+        <span> Explore GabaCloud →</span>
       </div>
 
       <section className="hero">
@@ -174,7 +174,7 @@ export default async function Home({ params }: Props) {
               </div>
 
               <div className="visual-bottom">
-                <span>TECHBIZGUIDE</span>
+                <span>GABACLOUD</span>
                 <span>01 / 04</span>
               </div>
             </div>
@@ -278,7 +278,7 @@ export default async function Home({ params }: Props) {
                   <span className="art-symbol">
                     {article.number === "01" ? "▥" : article.number === "02" ? "⌘" : "✳"}
                   </span>
-                  <span className="art-brand">TECHBIZGUIDE</span>
+                  <span className="art-brand">GABACLOUD</span>
                 </div>
                 <div className="article-content">
                   <span className="article-category">{article.category}</span>
@@ -345,7 +345,7 @@ export default async function Home({ params }: Props) {
             </div>
             <pre><code>
 <span className="code-purple">def</span> <span className="code-yellow">welcome</span>():
-{"\n"}    message = <span className="code-green">"Welcome to TechBizGuide!"</span>
+{"\n"}    message = <span className="code-green">"Welcome to GabaCloud!"</span>
 {"\n"}    <span className="code-purple">return</span> message
 {"\n\n"}<span className="code-blue">print</span>(welcome())
             </code></pre>
@@ -407,7 +407,7 @@ export default async function Home({ params }: Props) {
           </div>
 
           <div className="footer-bottom">
-            <span>© {new Date().getFullYear()} TechBizGuide. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} GabaCloud. All rights reserved.</span>
             <span>Knowledge. Technology. Progress.</span>
           </div>
         </div>

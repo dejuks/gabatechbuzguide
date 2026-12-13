@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Services\ArticleSummarizer;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Storage;
@@ -17,6 +18,7 @@ class ArticleResource extends JsonResource
             'excerpt' => $this->translate('excerpt'),
             // The full text is only sent for a single article.
             'html' => $this->when($request->routeIs('api.article', 'api.page'), fn () => $this->bodyHtml()),
+            'ai_summary' => $this->when($request->routeIs('api.article'), fn () => ArticleSummarizer::enabled()),
             'cover_url' => $this->cover_path ? Storage::disk('public')->url($this->cover_path) : null,
             'category' => $this->category
                 ? ['slug' => $this->category->slug, 'name' => $this->category->translate('name')]

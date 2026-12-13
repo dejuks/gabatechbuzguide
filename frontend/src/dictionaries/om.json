@@ -63,5 +63,11 @@
   "latestArticles": "Barreeffamoota haaraa",
   "searchArticles": "Barreeffama barbaadi",
   "noArticles": "Ammatti barreeffamni hin jiru.",
-  "by": "Barreessaa"
+  "by": "Barreessaa",
+  "mostViewed": "Baay'ee kan ilaalaman",
+  "aiSummary": "Cuunfaa AI",
+  "summarize": "Barruu kana cuunfi",
+  "summarizing": "Cuunfaa jira…",
+  "aiNote": "Gemini AI tiin barreeffame. Dogoggora qabaachuu danda’a.",
+  "aiError": "Cuunfaan amma hin argamu. Irra deebi’ii yaali."
 }

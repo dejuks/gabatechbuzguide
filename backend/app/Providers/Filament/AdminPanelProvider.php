@@ -8,7 +8,6 @@ use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\Support\Colors\Color;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
@@ -25,8 +24,15 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
-            ->brandName('GabaCloud Admin')
-            ->colors(['primary' => Color::Emerald])
+            ->brandName('GabaCloud')
+            ->brandLogo(fn () => asset('brand/logo.png'))
+            ->darkModeBrandLogo(fn () => asset('brand/logo-dark.png'))
+            ->brandLogoHeight('2.75rem')
+            ->favicon(asset('favicon.ico'))
+            ->colors(['primary' => [
+                50 => '#eff7ff', 100 => '#dbecff', 200 => '#bfdfff', 300 => '#8cc7ff', 400 => '#3da5ff',
+                500 => '#0077e6', 600 => '#0066e0', 700 => '#0052b8', 800 => '#0a3d8f', 900 => '#0b2f6b', 950 => '#061439',
+            ]])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->middleware([
                 EncryptCookies::class,

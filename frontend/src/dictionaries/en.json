@@ -63,5 +63,11 @@
   "latestArticles": "Latest articles",
   "searchArticles": "Search articles",
   "noArticles": "No articles yet.",
-  "by": "By"
+  "by": "By",
+  "mostViewed": "Most viewed",
+  "aiSummary": "AI summary",
+  "summarize": "Summarize this article",
+  "summarizing": "Summarizing…",
+  "aiNote": "Written by Gemini AI. It can make mistakes.",
+  "aiError": "The summary is not available right now. Try again."
 }

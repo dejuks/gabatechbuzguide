@@ -63,5 +63,11 @@
   "latestArticles": "最新文章",
   "searchArticles": "搜索文章",
   "noArticles": "暂无文章。",
-  "by": "作者"
+  "by": "作者",
+  "mostViewed": "最多浏览",
+  "aiSummary": "AI 摘要",
+  "summarize": "总结本文",
+  "summarizing": "正在总结…",
+  "aiNote": "由 Gemini AI 生成，可能有误。",
+  "aiError": "暂时无法生成摘要，请重试。"
 }

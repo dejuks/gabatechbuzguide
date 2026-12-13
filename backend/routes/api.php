@@ -22,6 +22,8 @@ Route::prefix('v1')->group(function () {
 
     Route::get('articles', [ArticleController::class, 'index']);
     Route::get('articles/{slug}', [ArticleController::class, 'show'])->name('api.article');
+    Route::post('articles/{slug}/view', [ArticleController::class, 'view'])->middleware('throttle:reading');
+    Route::post('articles/{slug}/summary', [ArticleController::class, 'summary'])->middleware('throttle:summary');
     Route::get('pages/{slug}', [ArticleController::class, 'page'])->name('api.page');
 
     Route::middleware('throttle:auth')->group(function () {

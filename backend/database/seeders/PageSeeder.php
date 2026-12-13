@@ -26,11 +26,11 @@ class PageSeeder extends Seeder
     {
         return [
             'about' => ['About Us', <<<'MD'
-TechBizGuide publishes practical news, tutorials and guides about technology, business and finance, and runs a marketplace for digital resources such as templates, eBooks and source code.
+GabaCloud publishes practical news, tutorials and guides about technology, business and finance, and runs a marketplace for digital resources such as templates, eBooks and source code.
 
 ## Who runs this site
 
-TechBizGuide is run by [organisation or owner name], based in [city, country].
+GabaCloud is run by [organisation or owner name], based in [city, country].
 
 ## What you will find here
 
