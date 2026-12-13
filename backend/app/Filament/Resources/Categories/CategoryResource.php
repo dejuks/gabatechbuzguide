@@ -24,6 +24,11 @@ class CategoryResource extends Resource
 
     protected static ?int $navigationSort = 3;
 
+    public static function canAccess(): bool
+    {
+        return (bool) auth()->user()?->isStaff();
+    }
+
     public static function form(Schema $schema): Schema
     {
         return $schema->components([

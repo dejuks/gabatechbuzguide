@@ -19,6 +19,20 @@ export type Product = {
   published_at: string | null;
 };
 
+export type Article = {
+  slug: string;
+  type: "news" | "tutorial" | "guide" | "page";
+  title: string;
+  excerpt: string | null;
+  html?: string;
+  cover_url: string | null;
+  category: { slug: string; name: string } | null;
+  author: string | null;
+  series: string | null;
+  published_at: string | null;
+  updated_at: string | null;
+};
+
 export type Page<T> = { data: T[]; meta: { current_page: number; last_page: number } };
 
 export type Shop = {

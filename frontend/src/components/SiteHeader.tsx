@@ -21,6 +21,9 @@ export default function SiteHeader({ lang }: { lang: Locale }) {
         <Brand lang={lang} />
         <nav className="main-nav">
           <Link href={`/${lang}`}>{t.home}</Link>
+          <Link href={`/${lang}/news`}>{t.news}</Link>
+          <Link href={`/${lang}/tutorials`}>{t.tutorials}</Link>
+          <Link href={`/${lang}/guides`}>{t.guides}</Link>
           <Link href={`/${lang}/products`}>{t.store}</Link>
           <Link href={`/${lang}/seller`}>{t.sell}</Link>
           <Link href={`/${lang}/login`}>{t.login}</Link>

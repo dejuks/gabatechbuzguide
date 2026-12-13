@@ -56,5 +56,12 @@
   "status_pending": "审核中",
   "status_approved": "已通过",
   "status_rejected": "已拒绝",
-  "apiDown": "无法连接服务器，请重试。"
+  "apiDown": "无法连接服务器，请重试。",
+  "news": "新闻",
+  "tutorials": "教程",
+  "guides": "指南",
+  "latestArticles": "最新文章",
+  "searchArticles": "搜索文章",
+  "noArticles": "暂无文章。",
+  "by": "作者"
 }

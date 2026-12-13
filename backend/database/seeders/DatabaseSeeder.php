@@ -7,19 +7,34 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /** Safe to run more than once. No users are seeded: use gabacloud:make-admin. */
+    /** Safe to run more than once. No users are seeded here: see DemoUsersSeeder. */
     public function run(): void
     {
         $categories = [
-            'templates' => 'Templates',
-            'ebooks-guides' => 'eBooks & Guides',
-            'source-code' => 'Source Code',
-            'design-assets' => 'Design Assets',
+            'product' => [
+                'templates' => 'Templates',
+                'ebooks-guides' => 'eBooks & Guides',
+                'source-code' => 'Source Code',
+                'design-assets' => 'Design Assets',
+            ],
+            'article' => [
+                'technology' => 'Technology',
+                'business' => 'Business',
+                'accounting-finance' => 'Accounting & Finance',
+                'ai-productivity' => 'AI & Productivity',
+            ],
         ];
 
-        $position = 0;
-        foreach ($categories as $slug => $name) {
-            Category::firstOrCreate(['slug' => $slug], ['name' => ['en' => $name], 'position' => ++$position]);
+        foreach ($categories as $type => $items) {
+            $position = 0;
+            foreach ($items as $slug => $name) {
+                Category::firstOrCreate(
+                    ['slug' => $slug],
+                    ['type' => $type, 'name' => ['en' => $name], 'position' => ++$position],
+                );
+            }
         }
+
+        $this->call(PageSeeder::class);
     }
 }

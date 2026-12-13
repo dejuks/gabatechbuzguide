@@ -48,14 +48,15 @@ class User extends Authenticatable implements FilamentUser
         return $this->role === 'admin';
     }
 
-    /** Editors and admins can use the admin panel. */
+    /** Editors and admins manage everything in the admin panel. */
     public function isStaff(): bool
     {
         return $this->is_active && in_array($this->role, ['editor', 'admin'], true);
     }
 
+    /** Writers can sign in too, but only to work on their own articles. */
     public function canAccessPanel(Panel $panel): bool
     {
-        return $this->isStaff();
+        return $this->isStaff() || ($this->is_active && $this->role === 'writer');
     }
 }

@@ -58,20 +58,6 @@ class Product extends Model
             ->whereHas('shop', fn (Builder $shop) => $shop->where('status', 'approved'));
     }
 
-    /** Matches the title in the visitor's language or in English, ignoring case. */
-    public function scopeSearch(Builder $query, string $term): void
-    {
-        $like = '%'.mb_strtolower(addcslashes($term, '%_')).'%';
-        $grammar = $query->getQuery()->getGrammar();
-        $columns = array_unique(['title->'.app()->getLocale(), 'title->'.config('gabacloud.default_locale')]);
-
-        $query->where(function (Builder $inner) use ($columns, $grammar, $like) {
-            foreach ($columns as $column) {
-                $inner->orWhereRaw('lower('.$grammar->wrap($column).') like ?', [$like]);
-            }
-        });
-    }
-
     public function submit(): void
     {
         if (! $this->shop->isApproved()) {

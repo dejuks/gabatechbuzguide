@@ -56,5 +56,12 @@
   "status_pending": "በግምገማ ላይ",
   "status_approved": "ጸድቋል",
   "status_rejected": "ውድቅ ተደርጓል",
-  "apiDown": "አገልጋዩን ማግኘት አልተቻለም። እንደገና ይሞክሩ።"
+  "apiDown": "አገልጋዩን ማግኘት አልተቻለም። እንደገና ይሞክሩ።",
+  "news": "ዜና",
+  "tutorials": "ስልጠናዎች",
+  "guides": "መመሪያዎች",
+  "latestArticles": "የቅርብ ጽሑፎች",
+  "searchArticles": "ጽሑፎችን ፈልግ",
+  "noArticles": "ገና ምንም ጽሑፍ የለም።",
+  "by": "በ"
 }

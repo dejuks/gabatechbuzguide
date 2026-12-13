@@ -56,5 +56,12 @@
   "status_pending": "قيد المراجعة",
   "status_approved": "مقبول",
   "status_rejected": "مرفوض",
-  "apiDown": "تعذر الوصول إلى الخادم. حاول مرة أخرى."
+  "apiDown": "تعذر الوصول إلى الخادم. حاول مرة أخرى.",
+  "news": "الأخبار",
+  "tutorials": "الدروس",
+  "guides": "الأدلة",
+  "latestArticles": "أحدث المقالات",
+  "searchArticles": "ابحث في المقالات",
+  "noArticles": "لا توجد مقالات بعد.",
+  "by": "بقلم"
 }

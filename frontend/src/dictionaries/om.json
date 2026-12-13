@@ -56,5 +56,12 @@
   "status_pending": "Gamaaggama irra",
   "status_approved": "Mirkanaa'e",
   "status_rejected": "Kufaa ta'e",
-  "apiDown": "Sarvarii bira ga'uun hin danda'amne. Irra deebi'i yaali."
+  "apiDown": "Sarvarii bira ga'uun hin danda'amne. Irra deebi'i yaali.",
+  "news": "Oduu",
+  "tutorials": "Barnoota",
+  "guides": "Qajeelfama",
+  "latestArticles": "Barreeffamoota haaraa",
+  "searchArticles": "Barreeffama barbaadi",
+  "noArticles": "Ammatti barreeffamni hin jiru.",
+  "by": "Barreessaa"
 }

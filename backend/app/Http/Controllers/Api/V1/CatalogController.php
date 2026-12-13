@@ -24,9 +24,10 @@ class CatalogController extends Controller
         ]);
     }
 
-    public function categories(): JsonResponse
+    public function categories(Request $request): JsonResponse
     {
-        $categories = Category::where('type', 'product')->where('is_active', true)->orderBy('position')->get();
+        $type = $request->query('type') === 'article' ? 'article' : 'product';
+        $categories = Category::where('type', $type)->where('is_active', true)->orderBy('position')->get();
 
         return response()->json(['data' => $categories->map(fn (Category $c) => [
             'id' => $c->id,

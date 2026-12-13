@@ -2,9 +2,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ArticleCard from "@/components/ArticleCard";
 import ProductCard from "@/components/ProductCard";
 import SiteHeader, { Brand } from "@/components/SiteHeader";
-import { publicList, type Page, type Product } from "@/lib/api";
+import { publicList, type Article, type Page, type Product } from "@/lib/api";
 import { getDictionary } from "@/lib/dictionaries";
 import { alternates, direction, isLocale } from "@/lib/i18n";
 
@@ -89,6 +90,8 @@ export default async function Home({ params }: Props) {
 
   const t = getDictionary(lang);
   const latest = (await publicList<Page<Product>>("/products", lang))?.data.slice(0, 3) ?? [];
+
+  const posts = (await publicList<Page<Article>>("/articles", lang))?.data.slice(0, 3) ?? [];
 
   return (
     <main>
@@ -243,6 +246,19 @@ export default async function Home({ params }: Props) {
         </section>
       )}
 
+      {posts.length > 0 ? (
+        <section className="section articles-section" id="articles" dir={direction(lang)} lang={lang}>
+          <div className="container">
+            <div className="section-heading">
+              <h2>{t.latestArticles}</h2>
+              <Link href={`/${lang}/news`} className="text-link">{t.viewAll}</Link>
+            </div>
+            <div className="article-grid">
+              {posts.map((post) => <ArticleCard key={post.slug} article={post} lang={lang} />)}
+            </div>
+          </div>
+        </section>
+      ) : (
       <section className="section articles-section" id="articles">
         <div className="container">
           <div className="section-heading">
@@ -278,6 +294,7 @@ export default async function Home({ params }: Props) {
           </div>
         </div>
       </section>
+      )}
 
       <section className="section container" id="tools">
         <div className="tools-banner">
@@ -367,16 +384,16 @@ export default async function Home({ params }: Props) {
 
             <div className="footer-column">
               <strong>Explore</strong>
-              <Link href="#articles">Technology</Link>
-              <Link href="#articles">Business</Link>
-              <Link href="#tools">Finance</Link>
+              <Link href={`/${lang}/news?category=technology`}>Technology</Link>
+              <Link href={`/${lang}/news?category=business`}>Business</Link>
+              <Link href={`/${lang}/news?category=accounting-finance`}>Finance</Link>
               <Link href="#scripts">Scripts Library</Link>
             </div>
 
             <div className="footer-column">
               <strong>Resources</strong>
               <Link href="#tools">Online Tools</Link>
-              <Link href="#articles">Tutorials</Link>
+              <Link href={`/${lang}/tutorials`}>Tutorials</Link>
               <Link href="#scripts">Code Examples</Link>
             </div>
 

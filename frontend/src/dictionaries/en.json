@@ -56,5 +56,12 @@
   "status_pending": "In review",
   "status_approved": "Approved",
   "status_rejected": "Rejected",
-  "apiDown": "The server could not be reached. Try again."
+  "apiDown": "The server could not be reached. Try again.",
+  "news": "News",
+  "tutorials": "Tutorials",
+  "guides": "Guides",
+  "latestArticles": "Latest articles",
+  "searchArticles": "Search articles",
+  "noArticles": "No articles yet.",
+  "by": "By"
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\ArticleController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\CatalogController;
 use App\Http\Controllers\Api\V1\SellerProductController;
@@ -18,6 +19,10 @@ Route::prefix('v1')->group(function () {
     Route::get('products', [CatalogController::class, 'products']);
     Route::get('products/{slug}', [CatalogController::class, 'product']);
     Route::get('shops/{slug}', [CatalogController::class, 'shop']);
+
+    Route::get('articles', [ArticleController::class, 'index']);
+    Route::get('articles/{slug}', [ArticleController::class, 'show'])->name('api.article');
+    Route::get('pages/{slug}', [ArticleController::class, 'page'])->name('api.page');
 
     Route::middleware('throttle:auth')->group(function () {
         Route::post('auth/register', [AuthController::class, 'register']);
