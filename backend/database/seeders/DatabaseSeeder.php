@@ -2,22 +2,24 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Category;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
+    /** Safe to run more than once. No users are seeded: use gabacloud:make-admin. */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $categories = [
+            'templates' => 'Templates',
+            'ebooks-guides' => 'eBooks & Guides',
+            'source-code' => 'Source Code',
+            'design-assets' => 'Design Assets',
+        ];
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        $position = 0;
+        foreach ($categories as $slug => $name) {
+            Category::firstOrCreate(['slug' => $slug], ['name' => ['en' => $name], 'position' => ++$position]);
+        }
     }
 }
